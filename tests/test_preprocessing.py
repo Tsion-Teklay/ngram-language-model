@@ -1,0 +1,22 @@
+from src.preprocessing import tokenize, build_vocab, replace_unk
+
+def test_tokenize():
+    text = "Hello, World! This is a test."
+    expected_tokens = ["hello", "world", "this", "is", "a", "test"]
+    assert tokenize(text) == expected_tokens
+
+def test_build_vocab():
+    tokenized_texts = [
+        ["hello", "world"],
+        ["hello", "test"],
+        ["test", "case"],
+        ["example", "text"]
+    ]
+    expected_vocab = {"hello", "test", "<UNK>"}
+    assert build_vocab(tokenized_texts, min_freq=2) == expected_vocab
+
+def test_replace_unk():
+    tokens = ["hello", "world", "test", "case"]
+    vocab = {"hello", "test", "<UNK>"}
+    expected_tokens = ["hello", "<UNK>", "test", "<UNK>"]
+    assert replace_unk(tokens, vocab) == expected_tokens
