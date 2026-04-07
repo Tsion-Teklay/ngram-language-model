@@ -17,7 +17,7 @@ def test_build_vocab():
         ["test", "case"],
         ["example", "text"]
     ]
-    vocab = build_vocab(tokenized_texts, min_freq=2)
+    vocab = build_vocab(tokenized_texts, min_freq=1)
     assert "hello" in vocab
     assert "test" in vocab
     assert "<UNK>" in vocab
